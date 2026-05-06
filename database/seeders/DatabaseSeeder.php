@@ -68,7 +68,7 @@ class DatabaseSeeder extends Seeder
 
         // 5. Data Dummy Transaksi (Biar frontend React/Tailwind-nya nanti langsung kelihatan ada data)
         DB::table('orders')->insert([
-            ['order_code' => 'INV001', 'table_number' => 'A1', 'status' => 'paid', 'total_price' => 37000, 'payment_method' => 'qris', 'created_by' => 2, 'created_at' => $now, 'updated_at' => $now]
+            ['order_code' => 'ORD001', 'status' => 'paid', 'total_price' => 37000, 'payment_method' => 'qris', 'created_by' => 2, 'created_at' => $now, 'updated_at' => $now]
         ]);
 
         DB::table('order_items')->insert([

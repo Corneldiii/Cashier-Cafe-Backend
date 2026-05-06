@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->string('order_code', 20)->unique();
-            $table->string('table_number', 10)->nullable();
             $table->enum('status', ['pending', 'processing', 'done', 'paid'])->default('pending');
             $table->integer('total_price');
             $table->enum('payment_method', ['cash', 'qris', 'transfer'])->nullable();
