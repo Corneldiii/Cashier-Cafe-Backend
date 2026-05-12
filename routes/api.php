@@ -4,14 +4,33 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\SellingController;
 
 
-Route::get('/allMenus', [MenuController::class, 'index']);
+Route::post('/login', [AuthController::class, 'login']);
 
 // Order
-Route::get('/countID',[OrderController::class,'index']);
 
-// payyment and orders
-Route::post('/payment/create', [PaymentController::class, 'createPayment']);
-Route::post('/midtrans/webhook', [PaymentController::class, 'webhook']);
-Route::post('/payment/addOrders', [PaymentController::class , 'addOrder']);
+Route::middleware('auth:sanctum')->group(function () {
+    // payyment and orders
+    Route::middleware('role:owner,kasir')->group(function () {
+        Route::get('/countID', [OrderController::class, 'index']);
+        Route::get('/allMenus', [MenuController::class, 'index']);
+        Route::post('/payment/create', [PaymentController::class, 'createPayment']);
+        Route::post('/midtrans/webhook', [PaymentController::class, 'webhook']);
+        Route::post('/payment/addOrders', [PaymentController::class, 'addOrder']);
+        Route::post('/category', [MenuController::class, 'category']);
+
+        // selling routes
+        Route::get('/sellings/incomeDay', [SellingController::class, 'incomeDay']);
+        Route::get('/sellings/totalOrder', [SellingController::class, 'totalOrder']);
+        Route::get('/sellings/avgTrans', [SellingController::class, 'averageTrans']);
+        Route::get('/sellings/trafficOrder', [SellingController::class, 'trafficOrder']);
+        Route::get('/sellings/favMenu', [SellingController::class, 'FavMenu']);
+    });
+
+
+    Route::get('/me', [AuthController::class, 'me']);
+    Route::post('/logout', [AuthController::class, 'logout']);
+});
