@@ -6,6 +6,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SellingController;
+use App\Http\Controllers\KitchenController;
 
 
 Route::post('/login', [AuthController::class, 'login']);
@@ -29,6 +30,15 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/sellings/trafficOrder', [SellingController::class, 'trafficOrder']);
         Route::get('/sellings/favMenu', [SellingController::class, 'FavMenu']);
     });
+
+    Route::middleware('role:owner,kitchen')->group(function () {
+        //Kitchen Routes
+        Route::post('/kitchen/getorder', [KitchenController::class, 'searchOrder']);
+        Route::get('/kitchen/getAllOrder', [KitchenController::class, 'index']);
+        Route::patch('/kitchen/update-  /{orderCode}', [KitchenController::class, 'updateStatus']);
+    });
+
+
 
 
     Route::get('/me', [AuthController::class, 'me']);

@@ -18,7 +18,7 @@ class RoleMiddleware
         if (!$request->user()) {
             return response()->json(['message' => 'Unauthorized'], 401);
         }
-
+    
         if (!in_array($request->user()->role, $roles)) {
             return response()->json(['message' => 'Forbidden'], 403);
         }
