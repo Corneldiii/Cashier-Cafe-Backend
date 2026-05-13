@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('inventory_id')->constrained('inventory')->cascadeOnDelete();
             $table->integer('qty');
-            $table->integer('remaining_qty');
             $table->integer('price');
             $table->date('expiration_date')->nullable();
             $table->timestamps();

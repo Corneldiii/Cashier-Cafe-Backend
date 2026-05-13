@@ -7,6 +7,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SellingController;
 use App\Http\Controllers\KitchenController;
+use App\Http\Controllers\StorageController;
 
 
 Route::post('/login', [AuthController::class, 'login']);
@@ -35,7 +36,7 @@ Route::middleware('auth:sanctum')->group(function () {
         //Kitchen Routes
         Route::post('/kitchen/getorder', [KitchenController::class, 'searchOrder']);
         Route::get('/kitchen/getAllOrder', [KitchenController::class, 'index']);
-        Route::patch('/kitchen/update-  /{orderCode}', [KitchenController::class, 'updateStatus']);
+        Route::patch('/kitchen/update /{orderCode}', [KitchenController::class, 'updateStatus']);
     });
 
 
@@ -44,3 +45,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
 });
+
+Route::get('/storage/getAllData',[StorageController::class, 'getAllData']);
+Route::get('/storage/totalItems',[StorageController::class, 'totalItems']);
+Route::get('/storage/category',[StorageController::class, 'category']);
+Route::get('/storage/restock',[StorageController::class, 'restockNeeded']);
+Route::get('/storage/outStock',[StorageController::class, 'outOfStock']);

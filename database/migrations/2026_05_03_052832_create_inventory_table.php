@@ -13,10 +13,14 @@ return new class extends Migration
     {
         Schema::create('inventory', function (Blueprint $table) {
             $table->id();
-            $table->string('item_name', 100);
-            $table->string('unit', 20);
-            $table->integer('qty')->default(0);
-            $table->integer('threshold');
+            $table->string('item_name');
+            $table->string('category');
+            $table->string('unit');
+            $table->decimal('qty', 10, 2)->default(0);
+            $table->decimal('threshold', 10, 2)->default(0);
+            $table->decimal('max_qty', 10, 2)->nullable();
+            $table->enum('type', ['Raw Materials', 'Beverage', 'Packaging', 'Other'])->default('Raw Materials');
+            $table->string('storage_location')->nullable();
             $table->timestamps();
         });
     }

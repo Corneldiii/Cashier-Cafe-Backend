@@ -13,10 +13,8 @@ return new class extends Migration
     {
         Schema::create('inventory_usages', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('order_id')->constrained('orders')->cascadeOnDelete();
             $table->foreignId('inventory_id')->constrained('inventory')->cascadeOnDelete();
-            $table->foreignId('batch_id')->constrained('inventory_batches')->cascadeOnDelete();
-            $table->integer('used');
+            $table->integer('qty');
             $table->timestamps();
         });
     }
