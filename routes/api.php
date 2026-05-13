@@ -31,7 +31,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/sellings/favMenu', [SellingController::class, 'FavMenu']);
     });
 
-    Route::middleware('role:owner,kitchen')->group(function () {
+    Route::middleware('role:owner,kitchen,kasir')->group(function () {
         //Kitchen Routes
         Route::post('/kitchen/getorder', [KitchenController::class, 'searchOrder']);
         Route::get('/kitchen/getAllOrder', [KitchenController::class, 'index']);

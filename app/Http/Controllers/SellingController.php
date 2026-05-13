@@ -48,7 +48,7 @@ class SellingController extends Controller
             ->select('menu_id', DB::raw('COUNT(*) as total'))
             ->groupBy('menu_id')
             ->orderBy('total', 'desc')
-            ->take(5)
+            ->take(10)
             ->get();
 
         return response()->json($favorites);
