@@ -51,3 +51,6 @@ Route::get('/storage/totalItems',[StorageController::class, 'totalItems']);
 Route::get('/storage/category',[StorageController::class, 'category']);
 Route::get('/storage/restock',[StorageController::class, 'restockNeeded']);
 Route::get('/storage/outStock',[StorageController::class, 'outOfStock']);
+Route::post('/storage/{id}/add-stock', [StorageController::class, 'addStock']);
+Route::post('/storage/{id}/use-stock', [StorageController::class, 'useStock']);
+Route::get('/storage/{id}/history', [StorageController::class, 'history']);
